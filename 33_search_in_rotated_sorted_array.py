@@ -56,16 +56,14 @@ class Solution:
             if nums[0] < nums[-1]:
                 return 0 #array is sorted 
             while l<=r:
-                if mid-1 >=0 and nums[mid]>nums[mid-1]:
-                    return mid
-
-
                 #target here -> nums[i-1]>nums[i]
                 #cond:
                 if nums[mid]>nums[-1]:
-                    left = mid + 1
+                    l = mid + 1
                 else:
-                    right = mid - 1
+                    r = mid - 1
+            return l
+
 
 
 
