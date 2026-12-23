@@ -1,0 +1,54 @@
+why l <= r
+
+1. if array size is just one. l == r, so needs to work. 
+
+if target > max(nums) and not in nums
+the search interval keeps moving right and shrinking.  
+i.e left keeps changing to mid + 1, right is fixed at len(nums)-1 till l>r is reached. 
+l = 0, r = len(nums) - 1
+l = mid + 1
+l keeps moving 
+l, r = len(nums) - 2, len(nums) - 1 or l,r = len(nums)-1
+l = len(nums), r = len(nums)-1 
+
+if target < min(nums) and not in nums
+the search interval keeps moving left and shrinking.
+i.e right keeps reducing to mid - 1 and left is fixed at 0 till l<r is reached. here, r becomes -1
+
+
+first where does l, r end when target is not in array  
+
+first, if target not in array, always l = r + 1
+
+
+what happens if element is repeated ? 
+
+nums = 1,2,3,3,5,5,5,6,6,7
+
+5 is in 4,5,6 indices
+array length = 10
+
+search for 4, target = 4
+
+
+l,r = 0,9
+mid = 4
+nums[4] = 5
+target < mid
+r = mid -1
+l = 0, r = 3
+mid = 1
+target > nums[mid]
+l = mid + 1
+l = 2, r = 3
+mid = 2
+nums[mid] = 3
+target > nums[mid]
+l = mid + 1
+l,r = 3,3
+mid = 3
+target > mid
+l = mid + 1
+l = 4, r = 3
+break
+4 is insertion indexm this works even if nums are repeated ? 

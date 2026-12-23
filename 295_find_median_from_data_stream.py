@@ -26,13 +26,18 @@ Constraints
 
 class MedianFinder:
     def __init__(self):
+        self.min_heap = []
+        self.max_heap = []
         pass
 
     def addNum(self, num: int) -> None:
         pass
 
     def findMedian(self) -> float:
-        pass
+        if len(min_heap) == len(max_heap):
+            return (min_heap[0] + max_heap[0])/2
+        else:
+            return max_heap[0]
 
 
 # Your MedianFinder object will be instantiated and called as such:
